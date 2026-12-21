@@ -4,7 +4,7 @@ A 3D-printed lamp with a camper van silhouette in front of a glowing sunset. An 
 
 ![The lamp in sunset mode](docs/photo_front.jpg)
 
-**[Project page](https://sentouka008.github.io/camper-van-sunset-lamp/)** · [Deutsche Anleitung](README.de.md)
+**[Project page](https://sentouka008.github.io/camper-van-sunset-lamp/)** · **[MakerWorld](https://makerworld.com/models/3874719-camper-van-sunset-lamp)** · [Deutsche Anleitung](README.de.md)
 
 ![Sunrise when switched on](docs/sunrise.gif)
 

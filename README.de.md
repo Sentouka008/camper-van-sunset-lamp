@@ -4,7 +4,7 @@ Eine 3D-gedruckte Lampe: vorne die Silhouette eines Campers, dahinter ein leucht
 
 ![Die Lampe im Modus Sonnenuntergang](docs/photo_front.jpg)
 
-**[Projektseite](https://sentouka008.github.io/camper-van-sunset-lamp/)** · [English version](README.md)
+**[Projektseite](https://sentouka008.github.io/camper-van-sunset-lamp/)** · **[MakerWorld](https://makerworld.com/models/3874719-camper-van-sunset-lamp)** · [English version](README.md)
 
 ![Sonnenaufgang beim Einschalten](docs/sunrise.gif)
 
