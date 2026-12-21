@@ -47,7 +47,7 @@ Der Ring wird über den Nano versorgt, deshalb begrenzt der Sketch den Strom auf
 
 ## Drucken
 
-0,2 mm Schichthöhe, ohne Stützen. Die STL-Dateien liegen schon richtig.
+0,2 mm Schichthöhe, ohne Stützen. Die STL-Dateien liegen schon richtig. Mit Bambu Studio kannst du direkt das fertige Projekt `hardware/stl/Camper_Van_Sunset_Lamp.3mf` öffnen.
 
 | Datei | Farbe | Hinweis |
 |---|---|---|
@@ -55,7 +55,6 @@ Der Ring wird über den Nano versorgt, deshalb begrenzt der Sketch den Strom auf
 | `2_Diffuser` | Weiß | 100 % Infill, Berge nach oben |
 | `3_Ring_Carrier` | Weiß | Nut nach oben |
 | `4_Housing` | Schwarz oder blickdicht | bei hellen Farben 4 Wände |
-| `5_Keychain_High_Roof`, `6_Keychain_4x4` | beliebig | optional, am besten PETG |
 
 Jedes Teil ist einfarbig. Druck zuerst den Ringträger und prüfe, ob dein Ring passt.
 

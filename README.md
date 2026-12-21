@@ -47,7 +47,7 @@ The ring is powered through the Nano, so the sketch limits the current to about 
 
 ## Printing
 
-0.2 mm layers, no supports. The STL files are already oriented.
+0.2 mm layers, no supports. The STL files are already oriented. Bambu Studio users can open the ready-made project `hardware/stl/Camper_Van_Sunset_Lamp.3mf`.
 
 | File | Colour | Notes |
 |---|---|---|
@@ -55,7 +55,6 @@ The ring is powered through the Nano, so the sketch limits the current to about 
 | `2_Diffuser` | white | 100 % infill, hills up |
 | `3_Ring_Carrier` | white | groove up |
 | `4_Housing` | black or any opaque colour | 4 walls for light colours |
-| `5_Keychain_High_Roof`, `6_Keychain_4x4` | any | optional, PETG recommended |
 
 Every part is a single colour, no multi-material system needed. Print the ring carrier first and check that your ring fits.
 
