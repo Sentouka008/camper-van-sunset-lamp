@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camper Van Sunset Lamp – Sentouka008</title>
+<meta name="description" content="A 3D-printed camper van lamp with a glowing sunrise. Arduino Nano, WS2812B LED ring, 7 light modes, one switch.">
+<meta property="og:title" content="Camper Van Sunset Lamp">
+<meta property="og:description" content="Switch it on and the sun rises behind your camper van.">
+<meta property="og:image" content="photo_front.jpg">
+<style>
+:root{--bg:#0e0c10;--panel:#18151c;--line:#2c2731;--text:#f3ece4;--muted:#b9ada2;--sun:#ff9a3c;--sun2:#ffcf70;--red:#e9572a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--sun2)}a:hover{color:#fff}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(14,12,16,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;color:var(--text)}
+.brand span{color:var(--sun)}
+nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;min-height:32px;font-size:14px;font-weight:700;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--sun);color:#1a120a}
+.lang button:focus-visible{outline:2px solid var(--sun2);outline-offset:-2px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;background:radial-gradient(closest-side,rgba(255,140,50,.28),transparent);pointer-events:none}
+.eyebrow{color:var(--sun);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:13px;margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 20px;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:20px;color:var(--muted);margin:0 0 28px;max-width:34ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--sun)}
+.btn.primary{background:var(--sun);color:#1a120a}.btn.primary:hover{background:var(--sun2);border-color:var(--sun2);color:#1a120a}
+.btn.ghost{color:var(--text)}.btn.ghost:hover{background:rgba(255,154,60,.12);color:#fff}
+.hero-media{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(255,120,40,.18),0 0 0 1px var(--line)}
+.hero-media video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--bg);padding:26px 20px;text-align:center}
+.facts b{display:block;font-size:30px;color:var(--sun2);line-height:1.1}
+.facts span{color:var(--muted);font-size:15px}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 40px;max-width:60ch}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mode{margin:0;background:var(--panel);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mode img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.mode figcaption{padding:14px 18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card .k{font-size:26px;font-weight:800;color:var(--sun);margin-bottom:8px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.photo{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{font-weight:800;white-space:nowrap}
+.tablebox{overflow-x:auto}
+ol.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 64px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:#1a120a;font-weight:800;display:grid;place-items:center}
+code{background:#241f28;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:.92em}
+.schematic{background:#fff;border-radius:16px;padding:12px}
+.note{border-left:4px solid var(--sun);background:var(--panel);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--muted);margin-top:20px}
+footer{padding:48px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+[data-lang="de"] .en,[data-lang="en"] .de{display:none}
+@media (max-width:900px){
+ .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .controls,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav a{display:none}
+}
+@media (max-width:520px){.modes,.controls{grid-template-columns:minmax(0,1fr)}section{padding:64px 0}}
+</style>
+</head>
+<body data-lang="en">
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="#">Camper Van <span>Sunset Lamp</span></a>
+  <nav aria-label="Sections">
+   <a href="#modes"><span class="en">Light modes</span><span class="de">Lichtmodi</span></a>
+   <a href="#build"><span class="en">Build</span><span class="de">Bauen</span></a>
+   <a href="#print"><span class="en">Print</span><span class="de">Drucken</span></a>
+   <a href="#firmware">Firmware</a>
+   <div class="lang" role="group" aria-label="Language / Sprache">
+    <button type="button" data-set="en" aria-pressed="true">EN</button>
+    <button type="button" data-set="de" aria-pressed="false">DE</button>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow"><span class="en">3D print · Arduino · LED</span><span class="de">3D-Druck · Arduino · LED</span></p>
+   <h1><span class="en">Switch it on. The sun rises.</span><span class="de">Einschalten. Die Sonne geht auf.</span></h1>
+   <p class="lead"><span class="en">A camper van silhouette in front of a glowing sky. Seven light moods, one switch, built from a few parts you can print and solder in a weekend.</span><span class="de">Ein Camper vor einem leuchtenden Himmel. Sieben Lichtstimmungen, ein Taster, gebaut aus wenigen Teilen, die du an einem Wochenende druckst und lötest.</span></p>
+   <div class="btns">
+    <a class="btn primary" href="https://github.com/Sentouka008/camper-van-sunset-lamp"><span class="en">Files on GitHub</span><span class="de">Dateien auf GitHub</span></a>
+    <a class="btn ghost" href="#build"><span class="en">How to build</span><span class="de">So baust du sie</span></a>
+   </div>
+  </div>
+  <div class="hero-media">
+   <video src="sunrise.mp4" poster="photo_front.jpg" muted loop playsinline controls preload="metadata" aria-label="Video of the lamp glowing in sunset mode"></video>
+  </div>
+ </div>
+</div>
+
+<div class="facts">
+ <div><b>7</b><span class="en">light modes</span><span class="de">Lichtmodi</span></div>
+ <div><b>35</b><span class="en">WS2812B LEDs</span><span class="de">WS2812B-LEDs</span></div>
+ <div><b>1</b><span class="en">switch for everything</span><span class="de">Taster für alles</span></div>
+ <div><b>5</b><span class="en">printed parts, no supports</span><span class="de">Druckteile, ohne Stützen</span></div>
+</div>
+
+<section id="modes">
+ <div class="wrap">
+  <h2><span class="en">Seven moods</span><span class="de">Sieben Stimmungen</span></h2>
+  <p class="sub"><span class="en">Click once to switch. The lamp remembers the last mode and brightness, even without power.</span><span class="de">Ein Klick wechselt das Licht. Die Lampe merkt sich Modus und Helligkeit, auch ohne Strom.</span></p>
+  <div class="modes">
+   <figure class="mode"><img src="modes/m1.jpg" alt="Lamp in warm sunset light" loading="lazy" width="900" height="675"><figcaption><span class="en">Sunset</span><span class="de">Sonnenuntergang</span></figcaption></figure>
+   <figure class="mode"><img src="modes/m2.jpg" alt="Lamp in pink dusk light" loading="lazy" width="900" height="675"><figcaption><span class="en">Dusk</span><span class="de">Abendrot</span></figcaption></figure>
+   <figure class="mode"><img src="modes/m3.jpg" alt="Lamp shifting from orange to blue" loading="lazy" width="900" height="675"><figcaption><span class="en">Colour change</span><span class="de">Farbwechsel</span></figcaption></figure>
+   <figure class="mode"><img src="modes/m4.jpg" alt="Lamp in turquoise northern lights" loading="lazy" width="900" height="675"><figcaption><span class="en">Northern lights</span><span class="de">Polarlicht</span></figcaption></figure>
+   <figure class="mode"><img src="modes/m5.jpg" alt="Lamp in blue moonlight" loading="lazy" width="900" height="675"><figcaption><span class="en">Moonlight</span><span class="de">Mondnacht</span></figcaption></figure>
+   <figure class="mode"><img src="modes/m6.jpg" alt="Lamp in daylight, switched off" loading="lazy" width="900" height="675"><figcaption><span class="en">By day</span><span class="de">Bei Tag</span></figcaption></figure>
+  </div>
+  <div class="chips" aria-label="All modes">
+   <span class="chip"><i style="background:#f58a1f"></i><span class="en">Sunset</span><span class="de">Sonnenuntergang</span></span>
+   <span class="chip"><i style="background:#d8431a"></i><span class="en">Campfire</span><span class="de">Lagerfeuer</span></span>
+   <span class="chip"><i style="background:#ffcf70"></i><span class="en">Night light</span><span class="de">Nachtlicht</span></span>
+   <span class="chip"><i style="background:#1f8a4c"></i><span class="en">Christmas</span><span class="de">Weihnachten</span></span>
+   <span class="chip"><i style="background:#1b8fa6"></i><span class="en">Road trip</span><span class="de">Roadtrip</span></span>
+   <span class="chip"><i style="background:#6a3fb5"></i><span class="en">Northern lights</span><span class="de">Polarlicht</span></span>
+   <span class="chip"><i style="background:#2b4fc0"></i><span class="en">Moonlight</span><span class="de">Mondnacht</span></span>
+  </div>
+ </div>
+</section>
+
+<section id="controls">
+ <div class="wrap">
+  <h2><span class="en">One switch</span><span class="de">Ein Taster</span></h2>
+  <p class="sub"><span class="en">A single mechanical key switch on the back.</span><span class="de">Ein einzelner mechanischer Taster auf der Rückseite.</span></p>
+  <div class="controls">
+   <div class="card"><div class="k">1×</div><h3><span class="en">Next mode</span><span class="de">Nächster Modus</span></h3><p><span class="en">Fades smoothly into the next light.</span><span class="de">Blendet weich ins nächste Licht über.</span></p></div>
+   <div class="card"><div class="k">2×</div><h3><span class="en">Brightness</span><span class="de">Helligkeit</span></h3><p><span class="en">Three levels.</span><span class="de">Drei Stufen.</span></p></div>
+   <div class="card"><div class="k">3×</div><h3><span class="en">Sleep timer</span><span class="de">Einschlaf-Timer</span></h3><p><span class="en">Dims over 30 minutes, then off.</span><span class="de">Wird 30 Minuten dunkler, dann aus.</span></p></div>
+   <div class="card"><div class="k"><span class="en">Hold</span><span class="de">Lang</span></div><h3><span class="en">Off / on</span><span class="de">Aus / an</span></h3><p><span class="en">The sun sets, or rises again.</span><span class="de">Die Sonne geht unter oder wieder auf.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="build">
+ <div class="wrap">
+  <h2><span class="en">What you need</span><span class="de">Was du brauchst</span></h2>
+  <p class="sub"><span class="en">Soldering required. No resistors or capacitors needed.</span><span class="de">Löten ist nötig. Widerstände oder Kondensatoren brauchst du nicht.</span></p>
+  <div class="two">
+   <div class="tablebox">
+    <table>
+     <thead><tr><th><span class="en">Qty</span><span class="de">Anz.</span></th><th><span class="en">Part</span><span class="de">Teil</span></th></tr></thead>
+     <tbody>
+      <tr><td>1</td><td>Arduino Nano (ATmega328P, 5 V)</td></tr>
+      <tr><td>1</td><td><span class="en">WS2812B ring, 35 LEDs, 96 mm outer / 78 mm inner</span><span class="de">WS2812B-Ring, 35 LEDs, 96 mm außen / 78 mm innen</span></td></tr>
+      <tr><td>1</td><td><span class="en">MX-style key switch with keycap</span><span class="de">MX-Taster mit Tastenkappe</span></td></tr>
+      <tr><td>3</td><td><span class="en">M3×8 screws</span><span class="de">Schrauben M3×8</span></td></tr>
+      <tr><td>1</td><td><span class="en">USB cable and 5 V / 1 A power supply</span><span class="de">USB-Kabel und Netzteil 5 V / 1 A</span></td></tr>
+      <tr><td>–</td><td><span class="en">Wire, small cable tie, double-sided tape</span><span class="de">Litze, kleiner Kabelbinder, doppelseitiges Klebeband</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+   <figure class="photo" style="margin:0"><img src="photo_inside.jpg" alt="Inside the lamp: the LED ring glowing in its printed carrier" loading="lazy" width="1000" height="750"></figure>
+  </div>
+
+  <h2 style="margin-top:72px"><span class="en">Wiring</span><span class="de">Verkabelung</span></h2>
+  <p class="sub"><span class="en">Four connections. The ring is powered through the Nano; the sketch limits the current to about 400 mA.</span><span class="de">Vier Verbindungen. Der Ring hängt am Nano, der Sketch begrenzt den Strom auf etwa 400 mA.</span></p>
+  <div class="two">
+   <div class="tablebox">
+    <table>
+     <thead><tr><th>Nano</th><th><span class="en">Connect to</span><span class="de">geht an</span></th></tr></thead>
+     <tbody>
+      <tr><td>5V</td><td><span class="en">Ring 5V</span><span class="de">Ring 5V</span></td></tr>
+      <tr><td>GND</td><td><span class="en">Ring GND and switch pin 2</span><span class="de">Ring GND und Taster Pin 2</span></td></tr>
+      <tr><td>D6</td><td><span class="en">Ring <b>DIN</b> (not DOUT)</span><span class="de">Ring <b>DIN</b> (nicht DOUT)</span></td></tr>
+      <tr><td>D2</td><td><span class="en">Switch pin 1</span><span class="de">Taster Pin 1</span></td></tr>
+     </tbody>
+    </table>
+    <p class="note"><span class="en">Common mistake: A6 instead of D6. A6 is input-only on the Nano, so the ring stays dark.</span><span class="de">Häufiger Fehler: A6 statt D6. A6 ist beim Nano nur ein Eingang, der Ring bleibt dann dunkel.</span></p>
+   </div>
+   <a class="schematic" href="schematic.pdf"><img src="schematic.png" alt="Schematic: Arduino Nano connected to the LED ring and the switch" loading="lazy"></a>
+  </div>
+ </div>
+</section>
+
+<section id="print">
+ <div class="wrap">
+  <h2><span class="en">Printing</span><span class="de">Drucken</span></h2>
+  <p class="sub"><span class="en">0.2 mm layers, no supports, every part a single colour. The STL files are already oriented, and the diffuser clicks into the front and the front clicks onto the housing. Print the ring carrier first and check that your ring fits.</span><span class="de">0,2 mm Schichthöhe, ohne Stützen, jedes Teil einfarbig. Die STL-Dateien liegen schon richtig, der Diffusor klickt in die Front und die Front aufs Gehäuse. Druck zuerst den Ringträger und prüfe, ob dein Ring passt.</span></p>
+  <div class="two">
+   <div class="tablebox">
+    <table>
+     <thead><tr><th><span class="en">Part</span><span class="de">Teil</span></th><th><span class="en">Colour</span><span class="de">Farbe</span></th></tr></thead>
+     <tbody>
+      <tr><td>Front</td><td><span class="en">Matte black, visible side down</span><span class="de">Schwarz matt, Sichtseite nach unten</span></td></tr>
+      <tr><td>Diffuser</td><td><span class="en">White, 100 % infill</span><span class="de">Weiß, 100 % Infill</span></td></tr>
+      <tr><td>Ring carrier</td><td><span class="en">White</span><span class="de">Weiß</span></td></tr>
+      <tr><td>Housing</td><td><span class="en">Black or any opaque colour</span><span class="de">Schwarz oder blickdicht</span></td></tr>
+      <tr><td>Keychains</td><td><span class="en">Any, PETG recommended</span><span class="de">Beliebig, am besten PETG</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+   <figure class="photo" style="margin:0"><img src="photo_back.jpg" alt="Back of the lamp with the key switch" loading="lazy" width="1000" height="750"></figure>
+  </div>
+ </div>
+</section>
+
+<section id="firmware">
+ <div class="wrap">
+  <h2>Firmware</h2>
+  <p class="sub"><span class="en">Arduino IDE and the FastLED library. That is all.</span><span class="de">Arduino IDE und die Bibliothek FastLED, mehr nicht.</span></p>
+  <ol class="steps">
+   <li><span class="en">Install <b>FastLED</b> from the Library Manager.</span><span class="de"><b>FastLED</b> über den Bibliotheksverwalter installieren.</span></li>
+   <li><span class="en">Open <code>CamperVanSunsetLamp.ino</code>, select <b>Arduino Nano</b> and upload. If it fails, try <i>ATmega328P (Old Bootloader)</i>.</span><span class="de"><code>CamperVanSunsetLamp.ino</code> öffnen, <b>Arduino Nano</b> wählen und hochladen. Klappt es nicht, <i>ATmega328P (Old Bootloader)</i> nehmen.</span></li>
+   <li><span class="en">Sunrise tilted? Hold the switch while plugging in USB, click until the white dot is at the top, hold to save.</span><span class="de">Sonne geht schief auf? Taster halten, USB einstecken, klicken, bis der weiße Punkt oben ist, lang drücken zum Speichern.</span></li>
+  </ol>
+  <div class="btns" style="margin-top:36px">
+   <a class="btn primary" href="https://github.com/Sentouka008/camper-van-sunset-lamp"><span class="en">Download on GitHub</span><span class="de">Auf GitHub herunterladen</span></a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><span class="en">Designed by</span><span class="de">Entworfen von</span> <b>Sentouka008</b><span class="en">, with AI assistance.</span><span class="de">, mit KI-Unterstützung.</span><br>
+  <span class="en">Firmware MIT · 3D models and schematic CC BY-NC-SA 4.0</span><span class="de">Programm MIT · 3D-Modelle und Schaltplan CC BY-NC-SA 4.0</span></div>
+  <div><span class="en">Stylised camper silhouette, not affiliated with any vehicle manufacturer.</span><span class="de">Stilisierte Camper-Silhouette, keine Verbindung zu einem Fahrzeughersteller.</span><br><span class="en">This page loads nothing from other servers.</span><span class="de">Diese Seite lädt nichts von fremden Servern.</span></div>
+ </div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, btns=document.querySelectorAll('.lang button');
+  function set(l){body.setAttribute('data-lang',l);document.documentElement.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
+    try{localStorage.setItem('lang',l);}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
+  var saved=null;try{saved=localStorage.getItem('lang');}catch(e){}
+  set(saved||((navigator.language||'').slice(0,2)==='de'?'de':'en'));
+  var v=document.querySelector('.hero-media video');
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  if(v&&!mq.matches){v.play().catch(function(){});}
+})();
+</script>
+</body>
+</html>
